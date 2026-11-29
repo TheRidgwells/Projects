@@ -36,6 +36,8 @@ echo You're on %BRANCH%. Releases are made on test, then go test -^> staging -^>
 exit /b 1
 :branchok
 
+REM every page's icon tags carry this release's version (?v=), so phones and browsers pick up a new icon
+python "%~dp0scripts\icon-tags.py" || (echo Python is needed to stamp the icon tags ^(scripts\icon-tags.py^). & exit /b 1)
 git add -A
 git diff --cached --quiet
 if errorlevel 1 (

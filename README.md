@@ -44,13 +44,16 @@ This table (and the matching cards on the site) is the source of truth for what'
 
 Add `--lan` to open it from a phone or another device on the home network: it listens on every interface instead of only 127.0.0.1, and prints the addresses to open (`http://<address>:<port>`; usually the 192.168.x.x one). Allow Node through the firewall if Windows asks.
 
+A local copy is never indexed: the dev server sends `noindex, nofollow` on every response and page, and its robots.txt names no sitemap (the live site's does).
+
 On Windows, use `dev-server.bat` instead. No `npm install` needed: the dev server is a single dependency-free Node script (`dev-server.js`); Node just needs to be installed. See [CONTRIBUTING.md](CONTRIBUTING.md) for more.
 
 ## Tests
 
 ```
 bash tests/version.sh     # VERSION.md, CHANGELOG.md and the commit script's version rules
-node tests/site.test.js   # every page's head, footer, embeds and off-site requests; icons; changelog renderer
+node tests/site.test.js   # every page's head (the five icon tags), footer, embeds and off-site requests; the icon files;
+                          # the sitemap and robots.txt; noindex on a local copy (it starts dev-server.js); changelog renderer
 ```
 
 Both also run in CI (`.github/workflows/ci.yml`).

@@ -6,6 +6,29 @@ Fixed, Removed, Security, Deprecated. It uses [Date Versioning](https://datevers
 later releases the same day) since v26.11.07, its first stable release; v0.1.0 to v0.6.0 were pre-stable, on
 [Semantic Versioning](https://semver.org) `0.x.y`.
 
+## v26.11.29
+
+### Added
+- **The full icon set.** Phones, home screens and bookmarks now show the Ridgwell Projects icon:
+  - a 32 px PNG, alongside `favicon.ico` (16, 32 and 48 px);
+  - a solid 180 px `apple-touch-icon.png`;
+  - 192 px and maskable 512 px PNGs.
+
+  `scripts/make-icons.py` (Pillow) rebuilds them from `assets/img/icon-512.png` when it changes. Every page's `<head>` has the five icon tags (favicon, 32, 192, apple-touch-icon, manifest), each with `?v=<version>` so a new icon shows after a release. `scripts/icon-tags.py` writes them, and `commit.sh`/`commit.bat` run it before every release commit.
+
+### Changed
+- **The web manifest opens the site as `standalone`** from a home screen (it was `browser`).
+- **Local copies are never indexed.** `dev-server.js` sends `noindex, nofollow` on every response and in every page, and serves a robots.txt that lets crawlers in but names no sitemap. The live site is unchanged: its robots.txt names `sitemap.xml`, and nothing on it says noindex.
+- **`tests/site.test.js` checks more:**
+  - each page's five icon tags carry this release's version;
+  - the icon files are there;
+  - robots.txt names the sitemap and has no Disallow;
+  - `sitemap.xml` and `/sitemap/` list the same pages;
+  - a local copy sends noindex, which it checks by starting the dev server.
+
+### Fixed
+- **The apple-touch icon is linked with its size, and the 192 px icon is linked from every page**, so iOS and Android pick the right ones.
+
 ## v26.11.22-1
 
 ### Fixed

@@ -2,7 +2,7 @@
   "name": "The Ridgwell Family Projects",
   "short_name": "Ridgwell Projects",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
   "theme_color": "#061033",
   "background_color": "#061033",
   "icons": [
