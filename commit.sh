@@ -45,6 +45,8 @@ if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "staging" ]; then
     exit 1
 fi
 
+# every page's icon tags carry this release's version (?v=), so phones and browsers pick up a new icon
+if command -v python3 >/dev/null 2>&1; then python3 "$DIR/scripts/icon-tags.py"; elif command -v python >/dev/null 2>&1; then python "$DIR/scripts/icon-tags.py"; else echo "Python is needed to stamp the icon tags (scripts/icon-tags.py)." >&2; exit 1; fi
 git add -A
 if ! git diff --cached --quiet; then
     git commit -m "$(cat <<EOF

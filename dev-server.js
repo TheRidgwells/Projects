@@ -51,6 +51,14 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split("?")[0]);
+  // A local copy is never indexed: every response says so, as does every page (only the live site on GitHub Pages
+  // may be indexed). Its robots.txt lets crawlers in, so they'd see the noindex, but names no sitemap.
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  if (urlPath === "/robots.txt") {
+    res.writeHead(200, { "Content-Type": MIME[".txt"] });
+    res.end("User-agent: *\nAllow: /\n\n# This is a local copy: every page sends noindex, nofollow, so it never appears in search results.\n");
+    return;
+  }
 
   if (urlPath === "/assets/js/dev-mode.js") {
     res.writeHead(200, { "Content-Type": MIME[".js"] });
@@ -85,6 +93,10 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(found);
   res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
+  if (ext === ".html") { // and the noindex in the page itself
+    res.end(fs.readFileSync(found, "utf8").replace("<head>", '<head>\n  <meta name="robots" content="noindex, nofollow">'));
+    return;
+  }
   fs.createReadStream(found).pipe(res);
 });
 
